@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocalePaths } from "@/shared/config/i18n/paths";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Clapperboard,
   Cloud,
@@ -26,6 +27,8 @@ const SERVICES = [
 ];
 
 export default function HowItWorksSection() {
+  const { to } = useLocalePaths();
+  const locale = useLocale();
   const t = useTranslations("HomePage.HowItWorks");
 
   return (
@@ -50,6 +53,11 @@ export default function HowItWorksSection() {
                   {t(`services.${service.key}.description`)}
                 </p>
               </div>
+              {service.key === "video" && (
+                <a className="font-semibold text-primary-dark underline underline-offset-4" href={to("/edicao-de-video")}>
+                  {locale === "en" ? "Watch videos" : "Ver vídeos"} ↗
+                </a>
+              )}
             </Card>
           ))}
         </Reveal>
