@@ -6,8 +6,8 @@ import clips from "./clips.json";
 
 export async function generateMetadata() {
   const en = (await getLocale()) === "en";
-  const title = en ? "Video editing by Edson Luis | ByteFlow" : "Edição de vídeo com Edson Luis | ByteFlow";
-  const description = en ? "Explore edits for Reels, ads and sales videos. Request a quote." : "Veja trabalhos de Edson Luis para redes sociais e peça um orçamento para Reels, anúncios ou vídeos de vendas.";
+  const title = en ? "Video editing | ByteFlow" : "Edição de vídeo | ByteFlow";
+  const description = en ? "Explore edits for Reels, ads and sales videos. Request a quote." : "Veja trabalhos da ByteFlow para redes sociais e peça um orçamento para Reels, anúncios ou vídeos de vendas.";
   const path = "/edicao-de-video";
   const canonical = en ? "/en" + path : path;
   return { title, description, alternates: { canonical, languages: { "pt-BR": path, en: "/en" + path } },
@@ -17,7 +17,7 @@ export async function generateMetadata() {
 export default async function VideoPage() {
   const en = (await getLocale()) === "en";
   const subject = en ? "Video editing quote" : "Orçamento de edição de vídeo";
-  const brief = en ? "Hi Edson! Here is my project.\nPlatform: \nNumber of videos: \nLength: \nDeadline: \nReference: " : "Oi, Edson! Queria um orçamento para este projeto.\nOnde vou publicar: \nQuantidade de vídeos: \nDuração: \nPrazo: \nReferência: ";
+  const brief = en ? "Hi ByteFlow team! Here is my project.\nPlatform: \nNumber of videos: \nLength: \nDeadline: \nReference: " : "Oi, pessoal da ByteFlow! Queria um orçamento para este projeto.\nOnde vou publicar: \nQuantidade de vídeos: \nDuração: \nPrazo: \nReferência: ";
   const href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(brief);
   const cta = <a href={href} className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 font-semibold text-ink transition hover:bg-accent">
     {en ? "Request a quote" : "Pedir orçamento"} <ArrowUpRight size={20} />
@@ -37,7 +37,8 @@ export default async function VideoPage() {
       <section className="bg-ink px-5 pt-8 pb-12 text-white md:px-12 md:pt-12 md:pb-20" style={{backgroundImage: "radial-gradient(ellipse at 75% 65%, #07524e, transparent 65%)"}}>
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-primary">
-            <Clapperboard size={20}/> {en ? "Video editing" : "Edição de vídeo"} / Edson Luis
+            <Clapperboard size={20} className="shrink-0" />
+            <span>{en ? "Video editors" : "Editores de vídeo"} / Gustavo Rodrigues {en ? "and" : "e"} Edson Luis</span>
           </div>
           <div className="mb-7 grid items-end gap-5 md:grid-cols-[1.6fr_1fr] md:gap-10">
             <h1 className="font-display text-[clamp(2.5rem,5.5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.055em]">

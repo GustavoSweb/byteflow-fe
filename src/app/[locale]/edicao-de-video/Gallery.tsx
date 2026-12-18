@@ -60,7 +60,7 @@ function Clip({ index, en }: { index: number; en: boolean }) {
     <figure aria-label={label} className="relative isolate aspect-[9/16] w-[min(74vw,53svh)] shrink-0 snap-center overflow-hidden rounded-[22px] bg-black ring-1 ring-white/15 md:w-full">
       <video
         ref={ref} autoPlay muted loop playsInline poster={poster}
-        aria-label={label + " • Edson Luis"}
+        aria-label={label}
         className="absolute inset-0 size-full object-contain"
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
