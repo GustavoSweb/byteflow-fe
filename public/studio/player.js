@@ -63,7 +63,7 @@ function switchClip(d) {
     v.pause();
     obs.disconnect();
   }
-  i = (i + d + 4) % 4;
+  i = (i + d + clips.length) % clips.length;
   if (d) manual = false;
   let side = (n, k) =>
     '<button class="clip ' +
@@ -71,9 +71,9 @@ function switchClip(d) {
     '" onclick="switchClip(' +
     n +
     ')" aria-label="' +
-    names[(i + n + 4) % 4] +
+    names[(i + n + clips.length) % clips.length] +
     '"><img alt="" src="' +
-    clips[(i + n + 4) % 4].poster +
+    clips[(i + n + clips.length) % clips.length].poster +
     '"></button>';
   $(".stage").innerHTML =
     side(-1, "left") +
@@ -89,7 +89,7 @@ function switchClip(d) {
     round("mute", L("Ativar som", "Unmute"), "sound()", "sound") +
     round("full", L("Ampliar", "Expand"), "watch(i)", "full") +
     '</div><progress class="progress" value="0"></progress></div>';
-  $(".num").innerHTML = "0" + (i + 1) + " <span>/ 04</span>";
+  $(".num").innerHTML = "0" + (i + 1) + " <span>/ 05</span>";
   v = $(".front video");
   v.muted = true;
   v.onclick = toggle;
@@ -133,10 +133,34 @@ m.onclose = () => {
   m.innerHTML = "";
   sync();
 };
+function switchVersion(raw) {
+  const video = m.querySelector("video");
+  const muted = video.muted;
+  video.pause();
+  video.poster = raw ? "/studio/raw.jpg" : clips[0].poster;
+  video.src = raw ? "/studio/raw.mp4" : clips[0].src;
+  video.muted = muted;
+  m.querySelectorAll(".versions button").forEach((b, index) =>
+    b.setAttribute("aria-pressed", String(index === Number(!raw))),
+  );
+  video.play().catch(() => {});
+}
 function watch(j) {
   pop(
     names[j],
-    '<video controls playsinline muted autoplay poster="' +
+    (j === 0
+      ? '<div class="tabs versions"><button aria-pressed="false" onclick="switchVersion(true)">' +
+        L("Antes", "Before") +
+        ' · 24s</button><button aria-pressed="true" onclick="switchVersion(false)">' +
+        L("Depois", "After") +
+        " · 30s</button></div><p>" +
+        L(
+          "Avatar de IA gerado no HeyGen. Edição da ByteFlow.",
+          "AI avatar generated with HeyGen. Edited by ByteFlow.",
+        ) +
+        "</p>"
+      : "") +
+      '<video controls playsinline muted autoplay poster="' +
       clips[j].poster +
       '" src="' +
       clips[j].src +

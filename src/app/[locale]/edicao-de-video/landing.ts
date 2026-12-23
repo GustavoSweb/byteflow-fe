@@ -26,10 +26,10 @@ export function landing(locale: string, agency: boolean) {
 <title>${title} | ByteFlow</title>
 <meta name="description" content="${english ? "Explore ByteFlow video edits, choose a style and request a quote." : "Conheça as edições da ByteFlow, escolha um estilo e peça seu orçamento."}">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${base}/en${path}"><link rel="alternate" hreflang="pt-BR" href="${base}${path}">
-<meta property="og:title" content="${title} | ByteFlow"><meta property="og:image" content="${base}/studio/0.jpg">
-<link rel="icon" href="/brand/byteflow-symbol.svg"><link rel="stylesheet" href="/studio/studio.css">
-<link rel="preload" as="image" href="/studio/0.jpg">
-</head><body><main>${html}</main><dialog id="modal"></dialog><script type="application/json" id="config">${config}</script><script src="/studio/player.js"></script></body></html>`,
+<meta property="og:title" content="${title} | ByteFlow"><meta property="og:image" content="${base}/studio/ethan.jpg">
+<link rel="icon" href="/brand/byteflow-symbol.svg"><link rel="stylesheet" href="/studio/studio.css?v=2">
+<link rel="preload" as="image" href="/studio/ethan.jpg">
+</head><body><main>${html}</main><dialog id="modal"></dialog><script type="application/json" id="config">${config}</script><script src="/studio/player.js?v=2"></script></body></html>`,
     { headers: { "Content-Type": "text/html; charset=utf-8" } },
   );
 }

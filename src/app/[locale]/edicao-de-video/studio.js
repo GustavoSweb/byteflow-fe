@@ -30,7 +30,7 @@ export function studio(en, ag, clips, email) {
     return `<button id="${id}" class="round" aria-label="${label}" title="${label}" onclick="${fn}">${ic(k)}</button>`;
   }
   const logo =
-    '<a class="logo" href="/"><img alt="" src="/brand/byteflow-symbol.svg">ByteFlow</a>',
+      '<a class="logo" href="/"><img alt="" src="/brand/byteflow-symbol.svg">ByteFlow</a>',
     team = ["/team/gustavo.png", "/team/edson.webp"];
 
   function order(k, label, prime = true) {
@@ -44,21 +44,30 @@ export function studio(en, ag, clips, email) {
   );
   names = L(
     [
+      "Podcast em inglês",
       "Podcast em estúdio",
       "Corte de entrevista",
       "Mercado imobiliário",
       "Conteúdo educativo",
     ],
-    ["Studio podcast", "Interview clip", "Real estate", "Educational content"],
+    [
+      "English podcast",
+      "Studio podcast",
+      "Interview clip",
+      "Real estate",
+      "Educational content",
+    ],
   );
   const desc = L(
     [
+      "Avatar de IA, edição ByteFlow. Legendas dinâmicas e animações.",
       "Close no rosto para destacar a fala e as reações.",
       "Palavras em destaque acompanham o ritmo da resposta.",
       "Imagens aéreas e legendas em espanhol situam o público.",
       "Fala direta com termos destacados nas legendas.",
     ],
     [
+      "AI avatar, edited by ByteFlow. Kinetic captions and motion graphics.",
       "Close framing highlights reactions and speech.",
       "Text highlights follow the rhythm of the answer.",
       "Aerial shots and Spanish captions establish the setting.",
@@ -78,8 +87,8 @@ export function studio(en, ag, clips, email) {
 <p>${ag ? L("A gente segue o estilo de cada marca. Envie uma referência e o volume mensal para combinarmos o primeiro vídeo.", "We match each client’s style. Share a reference and monthly volume for a first edit, timeline and quote.") : L("Você escolhe o trecho. A gente entrega um corte vertical de até 60 segundos com legendas simples.", "Pick a segment. Get a vertical edit up to 60 seconds with simple captions.")}</p>
 <div class="actions">${ag ? order(2, L("Consultar disponibilidade", "Check availability")) : '<button class="btn prime" onclick="watch(i)">' + ic("play") + L("Ver um corte", "Watch clip") + "</button>"}
 ${ag ? '<a class="link" href="#work">' + L("Ver exemplos", "See work") + " ↓</a>" : order(0, pilot, false)}</div>
-<div class="note">${ag ? L("Orçamento por volume · Contato direto com os editores", "Volume pricing · Direct access to editors") : L("Oferta de primeiro corte · Uma vez por cliente", "First edit offer · Once per client")}</div></div><div class="deck"><div class="stage"></div><div class="controls">${round("back", L("Anterior", "Previous"), "switchClip(-1)")}<div class="track"><div class="num" aria-live="polite"></div><div class="wave" aria-hidden="true">${Array.from({ length: 42 }, (_, x) => '<i style="height:' + (12 + Math.abs(Math.sin(x * 0.38) * Math.cos(x * 1.74)) * 87) + '%"></i>').join("")}</div></div>${round("arrow", L("Próximo", "Next"), "switchClip(1)")}</div></div></div></div>
-<section class="wrap section" id="work"><div class="tag">${labels[0]}</div><h2>${L("Veja o ritmo de cada edição.", "See each edit in action.")}</h2><div class="gallery">${clips.map((c, j) => `<article><button aria-label="${names[j]}" class="tile" onclick="watch(${j})"><img src="${c.poster}" alt=""><span class="round">${ic("play")}</span><small>${j < 2 ? "PT" : "ES"} · 00:${[13, 14, 56, 54][j]}</small></button><h3 class="caption">${names[j]}</h3><p>${desc[j]}</p><button class="link" onclick="request(ag?2:0,${j})">${L("Quero esse estilo", "Choose this style")} ↗</button></article>`).join("")}</div></section>
+<div class="note">${ag ? L("Orçamento por volume · Contato direto com os editores", "Volume pricing · Direct access to editors") : L("Oferta de primeiro corte · Uma vez por cliente", "First edit offer · Once per client")}</div></div><div class="deck"><div class="stage"></div><button class="compare" onclick="watch(0)">${L("Antes e depois", "Before & after")} · ${L("Podcast com IA", "AI podcast")} ↗</button><div class="controls">${round("back", L("Anterior", "Previous"), "switchClip(-1)")}<div class="track"><div class="num" aria-live="polite"></div><div class="wave" aria-hidden="true">${Array.from({ length: 42 }, (_, x) => '<i style="height:' + (12 + Math.abs(Math.sin(x * 0.38) * Math.cos(x * 1.74)) * 87) + '%"></i>').join("")}</div></div>${round("arrow", L("Próximo", "Next"), "switchClip(1)")}</div></div></div></div>
+<section class="wrap section" id="work"><div class="tag">${labels[0]}</div><h2>${L("Veja o ritmo de cada edição.", "See each edit in action.")}</h2><div class="gallery">${clips.map((c, j) => `<article><button aria-label="${names[j]}" class="tile" onclick="watch(${j})"><img src="${c.poster}" alt=""><span class="round">${ic("play")}</span><small>${j === 0 ? "EN" : j < 3 ? "PT" : "ES"} · 00:${[30, 13, 14, 56, 54][j]}</small></button><h3 class="caption">${names[j]}</h3><p>${desc[j]}</p><button class="link" onclick="request(ag?2:0,${j})">${L("Quero esse estilo", "Choose this style")} ↗</button></article>`).join("")}</div></section>
 <section class="wrap agency split" id="agency"><div><div class="tag">${labels[1]}</div><h2>${ag ? L("Seu padrão de edição, em cada entrega.", "One workflow for every brand.") : L("Do trecho ao vídeo pronto.", "From timestamp to final cut.")}</h2><p>${L("Você fala diretamente com Gustavo e Edson e aprova a prévia antes de publicar.", "Talk directly to Gustavo and Edson and approve a preview before publishing.")}</p>${order(ag ? 2 : 0, ag ? agency : pilot)}</div><div class="steps">${[
     [
       ag
@@ -197,4 +206,3 @@ ${ag ? '<a class="link" href="#work">' + L("Ver exemplos", "See work") + " ↓</
 <section class="wrap closeout"><h2>${ag ? L("Vamos planejar o próximo lote?", "Ready to plan your next batch?") : L("Já escolheu o trecho?", "Picked a segment?")}</h2><div class="actions">${order(ag ? 2 : 0, ag ? agency : pilot)}${ag ? "" : order(1, L("Preciso de ajuda", "Help me choose"), false)}</div></section><footer><div class="wrap row">${logo}<a href="mailto:${email}">${email}</a><a href="#top">${L("Voltar ao topo", "Back to top")} ↑</a></div></footer>`;
   return { html, data: { en, ag, clips, email, names, types, price, icons } };
 }
-
